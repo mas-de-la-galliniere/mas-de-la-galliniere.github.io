@@ -153,6 +153,13 @@
 
   // ---------- Paiement HelloAsso intégré ----------
   // Le formulaire HelloAsso s'ouvre dans la page (iframe « widget »), le visiteur paie sans quitter le site.
+  // Billet d'entrée : un formulaire par année. À la date prévue (heure de Paris), le lien passe tout seul au suivant.
+  document.querySelectorAll(".pay[data-apres]").forEach(function(p){
+    var auj;try{auj=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})}catch(e){auj=new Date().toISOString().slice(0,10)}
+    if(auj<p.dataset.apres) return;
+    var vieux=p.dataset.url;p.dataset.url=p.dataset.urlApres;
+    p.querySelectorAll('a[href="'+vieux+'"]').forEach(function(a){a.href=p.dataset.urlApres});
+  });
   document.addEventListener("click",function(ev){
     var b=ev.target.closest("[data-pay-open]");if(!b)return;
     var blk=b.closest(".pay"), url=blk.dataset.url, frame=blk.querySelector(".pay-frame");
