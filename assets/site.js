@@ -233,7 +233,7 @@
   function n(el,min){var v=parseInt(el.value,10);return isNaN(v)||v<min?min:Math.min(v,99);}
   function maj(){
     var t=+D.base+Math.max(0,n(e,1)-D.enfants)*D.enfant+Math.max(0,n(a,0)-D.adultes)*D.adulte;
-    o.textContent="Total : "+t+"\u00a0€, soit "+D.acompte+"\u00a0€ d'acompte puis "+(t-D.acompte)+"\u00a0€.";
+    o.textContent="Total : "+t+"\u00a0€, soit "+D.acompte+"\u00a0€ d'arrhes puis "+(t-D.acompte)+"\u00a0€.";
   }
   e.addEventListener("input",maj);a.addEventListener("input",maj);maj();
 })();
