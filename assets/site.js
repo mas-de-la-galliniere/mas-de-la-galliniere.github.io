@@ -189,22 +189,6 @@
   if(h){var t=document.querySelector('.pay[id="'+h+'"] [data-pay-open]');if(t&&document.querySelector(".paystack"))t.click();}
 })();
 
-/* Onglets des formules (page Groupes) */
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.at-tabs [role="tab"]'));
-  function select(b,focus){
-    tabs.forEach(function(o){var on=o===b;o.setAttribute('aria-selected',on?'true':'false');o.tabIndex=on?0:-1;var p=document.getElementById(o.getAttribute('data-tab'));if(p)p.hidden=!on;});
-    if(focus)b.focus();
-  }
-  tabs.forEach(function(b,i){
-    b.addEventListener('click',function(){select(b);});
-    b.addEventListener('keydown',function(e){
-      var k=e.key,n=tabs.length,j=k==='ArrowRight'?(i+1)%n:k==='ArrowLeft'?(i+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;
-      if(j<0)return;
-      e.preventDefault();select(tabs[j],true);
-    });
-  });
-})();
 
 /* Petite bulle de mise en avant : une fois par visite, quand on a déjà bien fait défiler la page ; fermée = plus montrée pendant 30 jours */
 (function(){
