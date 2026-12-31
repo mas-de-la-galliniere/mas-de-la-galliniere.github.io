@@ -659,7 +659,7 @@ table.kv td a{padding-block:12px}
   .actionbar .btn{min-width:0;padding:6px 2px;flex-direction:column;gap:2px;font-size:.78rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}}
 /* Animations coupées pour les personnes qui le demandent dans les réglages de leur appareil */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
   .door:hover,.at-promo:hover,a.event.link:hover,.at-season:hover img,nav.main a:hover{transform:none}
 }
 
