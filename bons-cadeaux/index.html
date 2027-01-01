@@ -28,6 +28,8 @@
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/v/lapin-480.webp 480w, /img/v/lapin-720.webp 720w, /img/v/lapin-800.webp 800w" imagesizes="calc((120vw) * 0.667)" fetchpriority="high" media="(max-width:859.98px) and (-webkit-min-device-pixel-ratio:2.5)">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/v/lapin-480.webp 480w, /img/v/lapin-720.webp 720w, /img/v/lapin-800.webp 800w" imagesizes="120vw" fetchpriority="high" media="(max-width:859.98px) and (-webkit-max-device-pixel-ratio:2.49)">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +40,7 @@
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path stroke="currentColor" stroke-width="2" stroke-dasharray="2 2" d="M15 6v12"/></symbol>
@@ -82,10 +85,10 @@
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 2.8c.3 2.4 1.7 3.9 4 4.1v3.2a7.3 7.3 0 0 1-4-1.2v6.3a6.1 6.1 0 1 1-5.3-6v3.3a2.8 2.8 0 1 0 2 2.7V2.8z"/></symbol>
   <symbol id="i-school" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 9L12 4.5 21.5 9 12 13.5zM6 11v5c2 2 10 2 12 0v-5M21.5 9v6"/></symbol>
 </svg>
-<header class="top">
+<header class="top sur">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Le Mas de la Gallinière, accueil">
-      <picture><source type="image/webp" srcset="/img/v/logo-404.webp 404w" sizes="196px"><img src="/img/logo.png" alt="Le Mas de la Gallinière" width="404" height="107" class="logo-l" decoding="async"></picture><picture><source type="image/webp" srcset="/img/v/logo-dark-404.webp 404w" sizes="196px"><img src="/img/logo-dark.png" alt="Le Mas de la Gallinière" width="404" height="107" class="logo-d" loading="lazy" decoding="async"></picture></a>
+      <picture><source type="image/webp" srcset="/img/v/logo-404.webp 404w" sizes="196px"><img src="/img/logo.png" alt="Le Mas de la Gallinière" width="404" height="107" class="logo-l" decoding="async"></picture><picture><source type="image/webp" srcset="/img/v/logo-dark-404.webp 404w" sizes="196px"><img src="/img/logo-dark.png" alt="Le Mas de la Gallinière" width="404" height="107" class="logo-d" decoding="async"></picture></a>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Mode sombre" aria-pressed="false" title="Mode clair ou sombre"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <a class="top-tel" href="tel:+33632416641"><svg aria-hidden="true"><use href="#i-phone"/></svg>06 32 41 66 41</a>
     <a class="btn btn-pay top-pay" href="/reserver/"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Billetterie</a>
@@ -103,26 +106,28 @@
   </div></nav>
 </header>
 
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu du site" hidden>
   <div class="wrap">
-    <div class="drawer-head"><b style="font-family:var(--f-display);font-size:1.3rem">Que cherchez-vous ?</b>
+    <div class="drawer-head"><b>Menu</b>
       <button class="btn menu-btn" id="menu-close" aria-label="Fermer le menu"><svg aria-hidden="true"><use href="#i-close"/></svg>Fermer</button></div>
-    <a class="item pay-item" href="/reserver/"><span>Billetterie en ligne<small>Entrées, anniversaire, stage, bon cadeau</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/visiter/"><span>Visiter la ferme<small>Horaires, tarifs, accès</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/nos-animaux/"><span>Nos animaux<small>Environ 400 animaux à rencontrer</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/animations/"><span>Animations à venir<small>Le programme des week-ends à thème</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/anniversaires/"><span>Anniversaires<small>14 thèmes, goûter compris</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/stage-enfant/"><span>Stages enfants<small>Soigneur d'un jour, à tout âge</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/colonies-de-vacances/"><span>Colonies de vacances<small>Les Cocoricolos</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/bons-cadeaux/"><span>Bons cadeaux<small>Offrir un moment à la ferme</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/groupes/"><span>Écoles et groupes<small>Sorties scolaires, centres de loisirs</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/qui-sommes-nous/"><span>Qui sommes-nous<small>Une ferme familiale, depuis 1998</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a class="item" href="/contact/"><span>Nous contacter<small>Téléphone, e-mail, adresse</small></span><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <nav class="menu-tel" aria-label="Menu">
+      <details name="menu"><summary class="ml">Préparer ma visite<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><a href="/visiter/#horaires">Horaires et tarifs</a><a href="/reserver/">Billets</a><a href="/visiter/#venir">Comment venir</a></details>
+      <details name="menu"><summary class="ml">Découvrir la ferme<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><a href="/nos-animaux/">Nos animaux</a><a href="/animations/">Animations</a><a href="/qui-sommes-nous/">Qui sommes-nous</a></details>
+      <details name="menu"><summary class="ml">Pour les enfants<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><a href="/anniversaires/">Anniversaires</a><a href="/stage-enfant/">Soigneur d'un jour</a><a href="/colonies-de-vacances/">Colonies de vacances</a></details>
+      <details name="menu"><summary class="ml">Écoles et groupes<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><a href="/groupes/">Visites et tarifs</a><a href="/groupes/grands-ateliers/">Grands ateliers</a><a href="/groupes/mini-ateliers/">Mini-ateliers</a></details>
+      <a class="ml" href="/bons-cadeaux/" aria-current="page">Bons cadeaux</a>
+      <a class="ml" href="/contact/">Contact</a>
+    </nav>
+    <div class="menu-bas">
+      <a class="btn btn-pay" href="/reserver/"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Billets</a>
+      <a class="btn btn-ghost" href="tel:+33632416641"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
+    </div>
     <div class="rs-mini"><a href="https://www.facebook.com/ferme.la.galliniere" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a><a href="https://www.instagram.com/lagalliniere/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a href="https://www.tiktok.com/@lemasdelagalliniere" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></div>
+    <button class="menu-nuit" id="theme-btn-2" type="button"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg><span class="i-moon">Passer en mode sombre</span><span class="i-sun">Passer en mode clair</span></button>
   </div>
 </div>
 
-<div class="sign" role="status">
+<div class="sign ordi" role="status">
   <div class="wrap">
     <span class="state"><span class="dot" id="sign-dot"></span><span id="sign-text">Ouvert le mercredi, le week-end et pendant les vacances</span></span>
     <span id="sign-sub">de 10h à 18h · dernière entrée 1h avant la fermeture</span>
@@ -132,10 +137,12 @@
 
 <main id="contenu" tabindex="-1">
 <section>
-  <div class="wrap page-head">
-    <a class="crumb" href="/">← Accueil</a>
+  <div class="wrap page-head bd">
+    <div class="bandeau tel"><picture><source type="image/webp" media="(-webkit-min-device-pixel-ratio:2.5)" srcset="/img/v/lapin-480.webp 480w, /img/v/lapin-720.webp 720w, /img/v/lapin-800.webp 800w" sizes="calc((120vw) * 0.667)"><source type="image/webp" srcset="/img/v/lapin-480.webp 480w, /img/v/lapin-720.webp 720w, /img/v/lapin-800.webp 800w" sizes="120vw"><img src="/img/v/lapin-480.jpg" alt="" width="480" height="600" style="object-position:50% 42%" loading="lazy" fetchpriority="high"></picture></div>
+    <a class="crumb acc" href="/">← Accueil</a>
     <h1>Bons cadeaux</h1>
     <p class="lead">Offrez un moment à la ferme. Vos proches viennent quand ils veulent, pendant 1 an.</p>
+    
   </div>
   <div class="wrap section stack">
     <div class="steps">
@@ -155,7 +162,7 @@
   <div class="wrap section">
     <div class="pay" id="payer">
       <div class="pay-head"><span class="pay-ico"><svg aria-hidden="true"><use href="#i-card"/></svg></span><div><h2 class="h3">Commander un bon cadeau</h2><p>Par téléphone, par SMS ou à l'accueil de la ferme. Valable 1 an.</p></div></div>
-      <ul class="pay-list"><li><span>Soigneur d'un jour, la journée</span><b>35 €</b></li><li><span>Soigneur d'un jour, la demi-journée</span><b>20 € ou 25 €</b></li><li><span>2 entrées</span><b>14 €</b></li><li><span>Anniversaire (10 enfants + 2 adultes)</span><b>179 €</b></li><li><span>Montant libre</span><b>dès 10 €</b></li></ul>
+      <ul class="pay-list ordi"><li><span>Soigneur d'un jour, la journée</span><b>35 €</b></li><li><span>Soigneur d'un jour, la demi-journée</span><b>20 € ou 25 €</b></li><li><span>2 entrées</span><b>14 €</b></li><li><span>Anniversaire (10 enfants + 2 adultes)</span><b>179 €</b></li><li><span>Montant libre</span><b>dès 10 €</b></li></ul>
       <div class="pay-phone"><a class="btn btn-pay" href="tel:+33632416641"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 06 32 41 66 41</a><a class="btn btn-ghost" href="sms:+33632416641?&body=Bonjour%2C%20je%20voudrais%20commander%20un%20bon%20cadeau.%20Bon%20choisi%20%3A%20%20%20Pour%20%28pr%C3%A9nom%29%20%3A%20%20%20De%20la%20part%20de%20%3A%20"><svg aria-hidden="true"><use href="#i-mail"/></svg>Envoyer un SMS</a></div><p class="pay-alt">Le paiement en ligne arrivera bientôt sur cette page.</p>
     </div>
   </div>
@@ -166,8 +173,9 @@
   <div class="wrap">
     <div><h2 class="h3">Le Mas de la Gallinière</h2><p>Ferme pédagogique, association loi 1901 créée en 1998.<br>1184 chemin de Tras le Puy, 30150 Roquemaure<br><a href="tel:+33632416641">06 32 41 66 41</a> · <a href="mailto:contact@ferme-la-galliniere.com">contact@ferme-la-galliniere.com</a></p>
       <div class="rs-mini"><a href="https://www.facebook.com/ferme.la.galliniere" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a><a href="https://www.instagram.com/lagalliniere/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a href="https://www.tiktok.com/@lemasdelagalliniere" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></div></div>
-    <div><h2 class="h3">Horaires</h2><p>Du 1<sup>er</sup> septembre au 31 mars : mercredi, samedi, dimanche, jours fériés et vacances scolaires, de 10h à 18h.<br>Du 1<sup>er</sup> avril au 31 août : tous les jours, de 10h à 19h.</p></div>
-    <div><h2 class="h3">Pages</h2><ul>
+    <div class="ordi"><h2 class="h3">Horaires</h2><p>Du 1<sup>er</sup> septembre au 31 mars : mercredi, samedi, dimanche, jours fériés et vacances scolaires, de 10h à 18h.<br>Du 1<sup>er</sup> avril au 31 août : tous les jours, de 10h à 19h.</p></div>
+    <button class="btn btn-ghost foot-menu tel" type="button" data-menu><svg aria-hidden="true"><use href="#i-menu"/></svg>Ouvrir le menu</button>
+    <div class="ordi"><h2 class="h3">Pages</h2><ul>
       <li><a href="/reserver/">Billetterie en ligne</a></li>
       <li><a href="/visiter/">Visiter la ferme</a></li><li><a href="/nos-animaux/">Nos animaux</a></li>
       <li><a href="/animations/">Animations</a></li>
@@ -182,11 +190,6 @@
 
 <aside class="promo" data-du="2026-12-25" data-au="2027-01-03" data-id="2026-12-25-anim-pain-d-epices" hidden aria-label="À ne pas manquer"><picture><source type="image/webp" srcset="/img/v/anim/g-pain-epices-240.webp 240w" sizes="126px"><img src="/img/v/anim/g-pain-epices-480.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></picture><div class="promo-txt"><b>Le bonhomme pain d'épices</b><p>Il s'est réveillé et court dans la ferme : venez l'attraper ! Compris dans l'entrée.</p><a class="btn btn-pay" href="/animations/pain-d-epices/">Voir l'animation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div><button class="promo-x" type="button" aria-label="Fermer">×</button></aside>
 <aside class="promo" data-du="2027-01-20" data-au="2027-01-31" data-id="2027-01-20-anim-etoile-des-voeux" hidden aria-label="À ne pas manquer"><picture><source type="image/webp" srcset="/img/v/anim/etoile-visuel-240.webp 240w" sizes="126px"><img src="/img/v/anim/etoile-visuel-480.jpg" alt="" width="480" height="320" loading="lazy" decoding="async"></picture><div class="promo-txt"><b>L'étoile des vœux</b><p>Samedi 30 et dimanche 31 janvier : suivez l'étoile à travers la ferme.</p><a class="btn btn-pay" href="/animations/etoile-des-voeux/">Voir l'animation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div><button class="promo-x" type="button" aria-label="Fermer">×</button></aside>
-<nav class="actionbar" aria-label="Raccourcis">
-  <a class="btn btn-pre" href="tel:+33632416641"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler<span class="ab-num">&nbsp;le 06 32 41 66 41</span></a>
-  <a class="btn btn-pay" href="/reserver/"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Billets</a>
-  <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Le+Mas+de+la+Gallini%C3%A8re+1184+chemin+de+Tras+le+Puy+30150+Roquemaure" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Y aller</a>
-</nav>
 <script>window.SITE={img:"/img/",preview:false};</script>
 </body>
 </html>

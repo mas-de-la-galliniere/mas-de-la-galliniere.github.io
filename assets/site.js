@@ -46,6 +46,12 @@
     // la ligne « En ce moment » sous le titre est écrite par build.py (hero_now_js)
     var di=$("door-next-img");
     if(n.u) di.closest("a").href=n.u;
+    // la grande photo du téléphone : seulement si une animation s'est terminée depuis la dernière mise à jour du site
+    var ta=$("tel-anim");
+    if(ta&&n.tel){
+      ta.querySelector("h2").textContent=enCours?"En ce moment":"Prochaine animation";
+      if(ta.querySelector("b").textContent!==n.t) ta.querySelector(".tuile").outerHTML=n.tel;
+    }
     if(n.door&&n.door.indexOf('src="'+di.getAttribute("src")+'"')<0) (di.closest("picture")||di).outerHTML=n.door;
   }
 
@@ -79,6 +85,19 @@
       txt.textContent=h?(hr<h[1]?"Dernière entrée passée pour aujourd'hui":"Fermé pour aujourd'hui"):"Fermé aujourd'hui";
       sub.textContent=found?("Réouverture "+(i===1?"demain":JOURS[found[0].getDay()]+" "+dn(found[0])+" "+MOISL[found[0].getMonth()])+" à "+found[1][0]+"h"):"Ouvert le mercredi, le week-end et pendant les vacances";
     }
+  }
+
+  // Téléphone : les horaires du jour en gros (accueil et page Visiter)
+  var jours=document.querySelectorAll(".jour");
+  if(jours.length&&today<=LIMIT){
+    var hj=hours(today),hm=now.getHours()+now.getMinutes()/60,gros,petit;
+    if(hj&&hm<hj[1]-1){gros=hj;petit="Aujourd'hui";}
+    else{
+      var q=new Date(today),nb=0;
+      do{q.setDate(q.getDate()+1);nb++;gros=hours(q);}while(!gros&&nb<14);
+      petit=(hj?(hm<hj[1]?"Dernière entrée passée":"Fermé ce soir"):"Fermé aujourd'hui")+", ouvert "+(nb===1?"demain":JOURS[q.getDay()]+(nb>6?" "+dn(q)+" "+MOISL[q.getMonth()]:""));
+    }
+    if(gros) [].forEach.call(jours,function(j){j.querySelector("b").textContent=gros[0]+"h à "+gros[1]+"h";j.querySelector("span span").textContent=petit;});
   }
 
   // La ligne « Vacances scolaires : ouvert tous les jours… » sous les horaires est écrite par build.py (vac_note_js),
@@ -121,8 +140,8 @@
   });
 
   // ---------- Bouton soleil / lune ----------
-  var tb=$("theme-btn");
-  if(tb) tb.onclick=function(){
+  var tb=$("theme-btn"),tb2=$("theme-btn-2");         // le 2e est dans le menu du téléphone
+  if(tb) tb.onclick=tb2.onclick=function(){
     var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     document.documentElement.setAttribute("data-theme",t);
     try{localStorage.setItem("theme",t);}catch(e){}
@@ -137,16 +156,16 @@
 
   // ---------- Menu téléphone ----------
   var drawer=$("drawer");
-  var mo=$("menu-open");
-  function openMenu(){drawer.hidden=false;document.body.style.overflow="hidden";mo.setAttribute("aria-expanded","true");var f=drawer.querySelector("a,button");if(f)f.focus();}
+  var mo=$("menu-open"),mb=document.querySelector("[data-menu]");      // en haut de la page, et en bas sur téléphone
+  function openMenu(){mo=this;drawer.hidden=false;document.body.style.overflow="hidden";mo.setAttribute("aria-expanded","true");var f=drawer.querySelector("a,button");if(f)f.focus();}
   function closeMenu(back){drawer.hidden=true;document.body.style.overflow="";mo.setAttribute("aria-expanded","false");if(back)mo.focus();}
-  mo.onclick=openMenu;
+  mo.onclick=openMenu;if(mb)mb.onclick=openMenu;
   $("menu-close").onclick=function(){closeMenu(true);};
   drawer.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu(false);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drawer.hidden)closeMenu(true);});
   drawer.addEventListener("keydown",function(e){
     if(e.key!=="Tab")return;
-    var f=drawer.querySelectorAll("a[href],button"),first=f[0],last=f[f.length-1],cur=document.activeElement;
+    var f=[].filter.call(drawer.querySelectorAll("a[href],button,summary"),function(x){return x.getClientRects().length;}),first=f[0],last=f[f.length-1],cur=document.activeElement;
     if(e.shiftKey&&(cur===first||!drawer.contains(cur))){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&(cur===last||!drawer.contains(cur))){e.preventDefault();first.focus();}
   });
@@ -194,18 +213,18 @@
 (function(){
   var now=new Date(), t=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   var el=[].slice.call(document.querySelectorAll(".promo")).filter(function(p){return t>=p.dataset.du&&t<=p.dataset.au;})[0];
-  if(!el) return;
+  if(!el||window.matchMedia("(max-width:979px)").matches) return;      // téléphone : rien ne s'ouvre tout seul
   var key="promo-"+el.dataset.id;
   try{if(sessionStorage.getItem(key))return;
     var vu=+localStorage.getItem(key+"-x")||0; if(vu&&Date.now()-vu<30*864e5)return;}catch(e){}
   var shown=false;
-  function show(){if(shown||window.MIAM||window.innerHeight<520)return;shown=true;el.hidden=false;document.documentElement.classList.add("promo-on");requestAnimationFrame(function(){el.classList.add("on");});
+  function show(){if(shown||window.MIAM||window.innerHeight<520)return;shown=true;el.hidden=false;requestAnimationFrame(function(){el.classList.add("on");});
     try{sessionStorage.setItem(key,"1");}catch(e){}window.removeEventListener("scroll",onScroll);}
   function onScroll(){if(window.scrollY>window.innerHeight*1.5)show();}
   window.addEventListener("scroll",onScroll,{passive:true});
   el.querySelector(".promo-x").onclick=function(){
     var m=el.contains(document.activeElement)&&document.querySelector("main");
-    el.classList.remove("on");document.documentElement.classList.remove("promo-on");setTimeout(function(){el.hidden=true;},250);
+    el.classList.remove("on");setTimeout(function(){el.hidden=true;},250);
     try{localStorage.setItem(key+"-x",String(Date.now()));}catch(e){}
     if(m) m.focus({preventScroll:true});
   };
@@ -215,6 +234,36 @@
   if(foot&&"IntersectionObserver" in window){
     new IntersectionObserver(function(en){el.classList.toggle("low",en[0].isIntersecting);},{rootMargin:"0px 0px -80px 0px"}).observe(foot);
   }
+})();
+
+/* Téléphone : ce qui se replie. Un bloc marqué data-plie, une question fréquente, un achat de la billetterie :
+   le titre devient un bouton, on le touche pour lire la suite. Sans JavaScript, ou sur ordinateur, tout est ouvert. */
+(function(){
+  if(!matchMedia("(max-width:859.98px)").matches) return;
+  function bouton(h){var b=document.createElement("button");b.type="button";b.className="plie-b";
+    while(h.firstChild){if(h.firstChild.nodeType===3)h.firstChild.data=h.firstChild.data.replace(/ ([?!:])/g,"\u00a0$1");b.appendChild(h.firstChild);}   // jamais un « ? » tout seul à la ligne
+    h.appendChild(b);return b;}
+  function plier(box,tete,ouvert){
+    var b=bouton(tete.matches("h2,h3,dt")?tete:tete.querySelector("h2,h3"));
+    function set(o){box.classList.toggle("ferme",!o);b.setAttribute("aria-expanded",o?"true":"false");}
+    box.classList.add("plie");tete.classList.add("plie-t");
+    b.addEventListener("click",function(){set(box.classList.contains("ferme"));});
+    box.deplier=function(){set(true);};set(ouvert);
+  }
+  function tous(q,f){[].forEach.call(document.querySelectorAll(q),f);}
+  tous("[data-plie]",function(x){plier(x,x.querySelector("h2"),false);});
+  tous(".faq dl>div",function(x){plier(x,x.querySelector("dt"),false);});
+  var achats=document.querySelectorAll(".paystack .pay"),vise=location.hash.slice(1);
+  if(achats.length>1) tous(".paystack .pay",function(x,i){plier(x,x.querySelector(".pay-head"),vise?x.id===vise:i===0);});   // les billets d'entrée sont ouverts, sauf si on vient pour autre chose
+  tous(".ani-card",function(x){
+    var b=bouton(x.querySelector("h3"));x.classList.add("pl");b.setAttribute("aria-expanded","false");
+    b.addEventListener("click",function(){b.setAttribute("aria-expanded",x.classList.toggle("ouvert")?"true":"false");});
+  });
+  // un lien qui mène à un bloc replié l'ouvre
+  function versAncre(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(!e)return;
+    for(var p=e;p;p=p.parentElement)if(p.deplier){p.deplier();e.scrollIntoView();}}
+  versAncre();window.addEventListener("hashchange",versAncre);
+  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="#"]');if(a&&a.hash&&a.hash===location.hash&&a.pathname===location.pathname)versAncre();});
 })();
 
 /* Anniversaires : petit calcul du total (les prix sont dans les attributs data- du bloc #calc, écrits par build.py) */
@@ -346,5 +395,10 @@
   // en bas de page, elle s'efface pour laisser lire le pied de page
   var pd=document.querySelector("footer.site");
   if(pd&&"IntersectionObserver" in window) new IntersectionObserver(function(en){el.classList.toggle("low",en[0].isIntersecting);},{rootMargin:"0px 0px -80px 0px"}).observe(pd);
+  // sur téléphone, elle ne vient pas par-dessus la page : elle est posée en bas, et se met à manger quand on y arrive
+  if(matchMedia("(max-width:979px)").matches&&"IntersectionObserver" in window){
+    if(pd){var vu=new IntersectionObserver(function(en){if(en[0].isIntersecting){vu.disconnect();montrer();}},{rootMargin:"0px 0px 120px 0px"});vu.observe(pd);}
+    return;
+  }
   if(document.readyState==="complete") setTimeout(montrer,900); else window.addEventListener("load",function(){setTimeout(montrer,900);});
 })();
