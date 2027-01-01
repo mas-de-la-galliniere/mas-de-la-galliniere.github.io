@@ -1039,14 +1039,14 @@ footer.site .rs-mini svg{width:18px;height:18px}
   .ani-card.pl figcaption{display:none}
   .ani-card.pl .plie-b{display:block;min-height:0;width:auto}
   .ani-card.pl .plie-b::before{content:"";position:absolute;inset:0;z-index:1}
-  .ani-card.pl .plie-b::after{content:"+";position:absolute;right:8px;top:8px;width:32px;height:32px;margin:0;border:0;border-radius:50%;display:grid;place-items:center;transform:none;background:rgba(14,22,12,.6);color:#fff;font:700 1.35rem/1 var(--f-display)}
+  .ani-card.pl .plie-b::after{content:"+";position:absolute;left:8px;top:8px;width:28px;height:28px;margin:0;border:0;border-radius:50%;display:grid;place-items:center;transform:none;background:rgba(14,22,12,.6);color:#fff;font:700 1.35rem/1 var(--f-display)}
   .ani-card.pl.ouvert .plie-b::after{content:"×";transform:none}
   .ani-card.pl:not(.ouvert) img{aspect-ratio:1/1}
   .ani-card.pl:not(.ouvert) .body{position:absolute;inset:0;padding:12px 12px 10px;align-content:end;color:#fff;background:linear-gradient(transparent 46%,rgba(12,18,10,.62) 74%,rgba(12,18,10,.88))}
   .ani-card.pl:not(.ouvert) p{display:none}
   .ani-card.pl:not(.ouvert) h3{font-size:1.12rem}
   .ani-card.pl.ouvert{grid-column:1/-1;border:1px solid var(--line)}
-  .ani-card.pl.ouvert img{aspect-ratio:16/10}
+  .ani-card.pl.ouvert img{aspect-ratio:4/3}
   .emo .vid img,.rs-vids.n1 .vid img{aspect-ratio:4/3}
   .rs .rs-mini,.drawer .rs-mini{gap:6px}
   .rs .rs-mini a,.drawer .rs-mini a{flex:1 0 auto;justify-content:center;padding:8px 10px;gap:6px;font-size:.9rem}
