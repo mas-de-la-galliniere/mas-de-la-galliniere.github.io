@@ -177,7 +177,7 @@
     var auj;try{auj=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})}catch(e){auj=new Date().toISOString().slice(0,10)}
     if(auj<p.dataset.apres) return;
     var vieux=p.dataset.url;p.dataset.url=p.dataset.urlApres;
-    p.querySelectorAll('a[href="'+vieux+'"]').forEach(function(a){a.href=p.dataset.urlApres});
+    p.querySelectorAll('a[href^="'+vieux+'"]').forEach(function(a){a.href=p.dataset.urlApres+"#anchorToTickets"});
   });
   document.addEventListener("click",function(ev){
     var b=ev.target.closest("[data-pay-open]");if(!b)return;
@@ -185,7 +185,7 @@
     var hadFocus=document.activeElement===b;
     b.hidden=true;
     if(SITE.preview){
-      frame.innerHTML='<div class="pay-preview"><b>Ici s\'ouvre le formulaire de paiement HelloAsso.</b><span>Il ne peut pas s\'afficher dans cet aperçu : il fonctionnera sur le vrai site (adresse en https).</span><a class="btn btn-ghost" style="justify-self:start" href="'+url+'" target="_blank" rel="noopener">Voir le formulaire sur HelloAsso</a></div>';
+      frame.innerHTML='<div class="pay-preview"><b>Ici s\'ouvre le formulaire de paiement HelloAsso.</b><span>Il ne peut pas s\'afficher dans cet aperçu : il fonctionnera sur le vrai site (adresse en https).</span><a class="btn btn-ghost" style="justify-self:start" href="'+url+'#anchorToTickets" target="_blank" rel="noopener">Voir le formulaire sur HelloAsso</a></div>';
       if(hadFocus) frame.querySelector("a").focus({preventScroll:true});
       return;
     }
